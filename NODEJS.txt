@@ -1,0 +1,97 @@
+const express = require('express');
+const bodyParser = require('body-parser');
+const app = express();
+app.use(bodyParser.urlencoded({ extended: true }));
+app.get('/', (req, res) => {
+ res.send(`
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ margin: 20px;
+ background-color: #f323b51e;
+ }
+ h2 {
+ color: #333;
+ }
+ label {
+ font-weight: bold;
+ }
+ input[type="text"],
+ input[type="email"] {
+ }
+ input[type="submit"] {
+ background-color: #007BFF;
+ color: white;
+ }
+ input[type="submit"]:hover {
+ background-color: #0056b3;
+ }
+ ul {
+ list-style-type: none;
+ }
+ li {
+ margin-bottom: 5px;
+ }
+ </style>
+ <h2>Navratri Registration</h2>
+ <form action="/submit" method="POST">
+ <label for="name">Name:</label><br>
+ <input type="text" id="name" name="name" required><br>
+ <label for="email">Email:</label><br>
+ <input type="email" id="email" name="email" required><br>
+ <label for="date">Date:</label><br>
+ <input type="text" id="date" name="date" required><br>
+ <label for="zone">Zone:</label><br>
+ <input type="text" id="zone" name="zone" required><br><br>
+ <input type="submit" value="Submit">
+ </form>
+ `);
+});
+app.post('/submit', (req, res) => {
+ const { name, email, date, zone } = req.body;
+ processStudentData(name, email, date, zone, (err, result) => {
+ if (err) {
+ return res.status(500).send('An error occurred. Please try again.');
+ }
+ res.send(`
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ margin: 20px;
+ background-color: #f3e8ff;
+ }
+ h2 {
+ color: #333;
+ }
+ ul {
+ list-style-type: none;
+ padding-left: 0;
+ }
+ li {
+ margin-bottom: 5px;
+ }
+ </style>
+ <h2>Thank you, ${result.name}!</h2>
+ <p>Your information has been received:</p>
+ <ul>
+ <li><strong>Email:</strong> ${result.email}</li>
+ <li><strong>Date:</strong> ${result.date}</li>
+ <li><strong>Zone:</strong> ${result.zone}</li>
+ </ul>
+ `);
+ });
+});
+function processStudentData(name, email, date, zone, callback) {
+ console.log("Processing student data...");
+ setTimeout(() => {
+ if (!name || !email || !date || !zone) {
+ callback(new Error('Invalid form data'));
+ } else {
+ callback(null, { name, email, date, zone });
+ }
+ }, 2000);
+}
+const PORT = 3000;
+app.listen(PORT, () => {
+ console.log(`Server running at http://localhost:${PORT}`);
+});

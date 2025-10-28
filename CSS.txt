@@ -1,0 +1,172 @@
+1)Frameset
+<!DOCTYPE html>
+<html>
+<frameset cols="30%, 30%">
+<frame src="frame1.html" />
+<frame src="frame2.html" />
+</frameset>
+</html>
+2)Frame1:
+<!DOCTYPE html>
+<html>
+<head>
+ <style>
+ * {
+ font-family: Arial, sans-serif;
+ }
+ body {
+ background-color: #e0f7fa; /* Light blue */
+ }
+ h1 {
+ background: linear-gradient(#00796b, #004d40); /* Teal gradient */
+ color: white;
+ text-align: center;
+ }
+ h2 {
+ color: #00695c;
+ text-align: center;
+ }
+ h3 {
+ color: #4e342e;
+ margin-left: 40px;
+ }
+ #cuisine-table {
+ background-color: #ffe0b2;
+ border: 2px solid #4caf50;
+ border-collapse: collapse;
+ width: 60%;
+ margin: auto;
+ box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+ }
+ #cuisine-table th, #cuisine-table td {
+ border: 1px solid black;
+ padding: 10px;
+ text-align: center;
+ }
+ #cuisine-table th {
+ background-color: #d84315;
+ color: white;
+ }
+ #cuisine-table td {
+ background-color: #fff3e0;
+ }
+ a {
+color: #d32f2f;
+ margin-left: 40px;
+ }
+ .Food {
+ background-color: #ffecb3;
+ padding: 1%;
+ }
+ </style>
+</head>
+<body>
+ <h1>SAI PRASADALAYA</h1>
+ <div class="Food">
+ <p>Welcome to unique and authentic food versions of state foods of <b>Maharashtra</b>,
+<b>South Indian</b> & <b>Punjabi</b>. Do visit and have a great time at our unique and
+virtual ambience.</p>
+ </div>
+ <div align="center">
+ <img src="C:/Users/ACPCE/Downloads/sai.jpg" width="200" height="200" style="borderradius: 10px; box-shadow: 0 0 10px #888;">
+ </div>
+ <div class="Table" style="background-color:#ffecb3; padding: 1%;">
+ <p>The table of cuisines is listed below:</p>
+ </div>
+ <h2>Table of Contents</h2>
+ <table id="cuisine-table">
+ <tr>
+ <th>Sr no</th>
+ <th>Cuisine name</th>
+ <th>Price</th>
+ </tr>
+ <tr>
+ <td>1</td>
+ <td>Modak (5 pcs)</td>
+ <td>50</td>
+ </tr>
+ <tr>
+ <td>2</td>
+ <td>Sweet Appa (5 pcs)</td>
+<td>70</td>
+ </tr>
+ <tr>
+ <td>3</td>
+ <td>Kada Prasad</td>
+ <td>100</td>
+ </tr>
+ </table>
+ <h3>Understand more about Indian Cuisines through the link provided:</h3>
+ <a href="https://en.wikipedia.org/wiki/Indian_cuisine">Indian Cuisines</a>
+</body>
+</html>.
+3)Frame2:
+<!DOCTYPE html>
+<html>
+<head>
+ <title>CUISINE CULTURE</title>
+ <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+ <h1 align="center">Some Best of our Multicuisines</h1>
+ <div class="Food1">
+<p>While this mouth-watering modak delicacy is an inseparable part of Ganesh Chaturthi
+celebrations, you can try and make it more often as it is a tasty treat for the whole family,
+especially the young ones. Some of the sources by our chefs:</p>
+ <ul>
+ <li>Traditional Maharashtra Recipes</li>
+ <li>Chef-special Modak preparations</li>
+ <li>Fusion sweets combining South and North Indian flavors</li>
+ </ul>
+ </div>
+ <div align="center">
+ <video width="600" height="200" controls>
+ <source src="C:/Users/ACPCE/Downloads/EAA33244-683F-4329-8B7E-B6E007A33E06.mp4"
+type="video/mp4">
+ </video>
+ </div>
+ <div class="Food2">
+ <p>Some of our chefs' inspired sources:</p>
+ <ol>
+ <li>Chef Arjun’s Festive Cooking Class</li>
+ <li>Cooking With Love – Indian Traditions</li>
+ <li>Home-style Modak Secrets</li>
+ </ol>
+ </div>
+ <audio controls autoplay>
+ <source src="C:/Users/ACPCE/Downloads/food-background-music-340930.mp3"
+type="audio/mpeg">
+ Your browser does not support the audio element.
+ </audio>
+ <p>We are available on Zomato!!</p>
+ <iframe src="https://www.zomato.com/" height="200" width="800" title="Iframe
+Example"></iframe>
+</body>
+</html>
+
+4)CSS:
+* {
+ font-family: Arial, sans-serif;
+}
+body {
+ background-color: #e0f7fa;
+}
+h1 {
+ background: linear-gradient( #00796b, #004d40);
+ color: white;
+ padding: 10px;
+ text-align: center;
+}
+.Food1 {
+ background-color: #ffecb3;
+ padding: 1%;
+}
+.Food2 {
+ background-color: #ffecb3;
+ padding: 1%;
+}
+ul, ol {
+ text-align: left;
+ padding-left: 40px;
+ color: #3e233e;
+}

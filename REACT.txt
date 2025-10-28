@@ -1,0 +1,219 @@
+1)App.js:
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import './index.css';
+class DepartmentInfo extends React.Component {
+  render() {
+    return (
+      <div className="content">
+        <h2>Department of AIDS</h2>
+        <p>
+          The Department of AIDS is dedicated to providing a comprehensive and innovative education in all aspects of computing. Our curriculum is designed to equip students with strong theoretical foundations, practical skills, and the critical thinking abilities needed to solve complex real-world problems. We foster an environment of creativity, collaboration, and continuous learning.
+        </p>
+        <p>
+          Our faculty comprises distinguished experts in various fields, including artificial intelligence, data science, software engineering, and cybersecurity. We are committed to excellence in teaching and research, and we actively engage with industry partners to ensure our students are well-prepared for their future careers.
+        </p>
+      </div>
+    );
+  }
+}
+class StudentDetails extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { studentClass: 'SE' };
+  }
+  setStudentClass = (studentClass) => {
+    this.setState({ studentClass });
+  };
+
+  render() {
+    const { studentClass } = this.state;
+    return (
+      <div className="content">
+        <h2>Student Details</h2>
+        <div className="button-group">
+          <button onClick={() => this.setStudentClass('SE')}>SE</button>
+          <button onClick={() => this.setStudentClass('TE')}>TE</button>
+          <button onClick={() => this.setStudentClass('BE')}>BE</button>
+        </div>
+        {studentClass === 'SE' && (
+          <div>
+            <h3>Second Year Students</h3>
+            <ul>
+              <li>Jane Doe - Roll No. 201</li>
+              <li>John Smith - Roll No. 202</li>
+              <li>Emily White - Roll No. 203</li>
+            </ul>
+          </div>
+        )}
+        {studentClass === 'TE' && (
+          <div>
+            <h3>Third Year Students</h3>
+            <ul>
+ <li>Dhanya Shetty - Roll No. 301</li>
+              <li>Purva Salgaonkar- Roll No. 302</li>
+              <li>Koushal C- Roll No. 303</li>   </ul>
+          </div>
+        )}
+        {studentClass === 'BE' && (
+          <div>
+            <h3>Final Year Students</h3>
+            <ul>
+              <li>Jessica Davis - Roll No. 401</li>
+              <li>Chris Evans - Roll No. 402</li>
+              <li>Amanda Wilson - Roll No. 403</li>
+            </ul>
+          </div>
+        )}
+      </div>
+    );
+  }
+}
+class ParentsDetails extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { parentType: 'General' };
+  }
+  setParentType = (parentType) => {
+    this.setState({ parentType });
+  };
+  render() {
+    const { parentType } = this.state;
+    return (
+      <div className="content">
+        <h2>Parents Details</h2>
+        <div className="button-group">
+          <button onClick={() => this.setParentType('General')}>General</button>
+          <button onClick={() => this.setParentType('Events')}>Events</button>
+          <button onClick={() => this.setParentType('Support')}>Support</button>
+        </div>
+        {parentType === 'General' && (
+          <div>
+            <h3>General Parents</h3>
+            <ul>
+              <li>Mr. Robert Wilson - Parent of Jane Doe</li>
+              <li>Mrs. Linda Carter - Parent of John Smith</li>
+              <li>Mr. David Lee - Parent of Emily White</li>
+            </ul>
+          </div>
+        )}
+        {parentType === 'Events' && (
+          <div>
+            <h3>Event Volunteers</h3>
+            <ul>
+              <li>Mrs. SV Naik - Volunteer Coordinator</li>
+              <li>Mr. Kantari  - Event Organizer</li>
+              <li>Mrs. Savita Dhale  - Parent Volunteer</li>
+            </ul>
+          </div>
+        )}
+        {parentType === 'Support' && (
+          <div>
+            <h3>Support Contacts</h3>
+            <ul>
+              <li>Mr. Paul Anderson - Academic Support</li>
+              <li>Mrs. Rachel Adams - Attendance Coordinator</li>
+              <li>Support Team - <a href="mailto:parents.support@example.edu">parents.support@example.edu</a></li>
+            </ul>
+          </div>
+        )}
+      </div>
+    );
+  }
+}
+class DepartmentPage extends React.Component {
+  render() {
+    return (
+      <Router>
+        <div>
+          <header>
+            <h1>College Department</h1>
+            <p>Your portal for all department-related information.</p>
+          </header>
+          <nav>
+            <Link to="/department"><button>Department Info</button></Link>
+            <Link to="/students"><button>Student Details</button></Link>
+            <Link to="/parents"><button>Parents Details</button></Link>
+          </nav>
+          <Routes>
+            <Route path="/" element={<DepartmentInfo />} />
+            <Route path="/department" element={<DepartmentInfo />} />
+            <Route path="/students" element={<StudentDetails />} />
+            <Route path="/parents" element={<ParentsDetails />} />
+          </Routes>
+        </div>
+      </Router>
+    );
+  }
+}
+export default DepartmentPage;
+
+2.Index.css
+body {
+  font-family: Arial, sans-serif;
+  background-color: #27dee47e;
+  color: #333;
+}
+header h1 {
+  margin-bottom: 5px;
+}
+
+header p {
+  margin-top: 0;
+  color: #666;
+  font-style: italic;
+}
+nav {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+}
+nav button {
+  background-color: #007bff;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+nav button:hover {
+  background-color: #0056b3;
+}
+.button-group {
+  margin-bottom: 15px;
+}
+.button-group button {
+  margin-right: 10px;
+  border: 1px solid #007bff;
+  background-color: white;
+  color: #007bff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.button-group button:hover {
+  background-color: #007bff;
+  color: white;
+}
+.button-group button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.5);
+}
+h2 {
+  border-bottom: 2px solid #ff0000;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+ul {
+  padding-left: 20px;
+}
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}

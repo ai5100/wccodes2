@@ -1,0 +1,78 @@
+1)FRAMESET CODE:
+<!DOCTYPE html>
+<html>
+<frameset cols="30%, 30%">
+ <frame src="frame1.html" />
+ <frame src="frame2.html" />
+</frameset>
+</html>
+
+
+2)FRAME 1:
+<!DOCTYPE html>
+<html>
+<head>
+<title>CUISINE CULTURE</title>
+</head>
+<body style = "background-color: aquamarine">
+<h1 align = "center">SAI PRASADALAYA</h1>
+<p>Welcome to unique and authentic food versions of state foods of <b>Maharashtra</b>,<b>South
+Indian</b> & <b>Punjabi</b>.Do visit and have a great time at our unique and virtual Ambience.</p>
+<div align ="center">
+<img src="C:\Users\ACPCE\Downloads\sai.jpg" width="200" height="200">
+</div>
+<p >The table of cuisine are listed below in the table:</p>
+<h2>Table of contents:</h2>
+<table border="1" align="center" cellpadding ="2">
+ <tr>
+ <th>Sr no</th>
+ <th>Cuisine name</th>
+ <th>Price</th>
+ </tr>
+ <tr>
+ <td>1</td>
+ <td>Modak(5 pcs)</td>
+ <td>50</td>
+ </tr>
+ <tr>
+ <td>2</td>
+ <td>Sweet Appa(5 pcs)</td>
+ <td>70</td>
+ </tr>
+ <tr>
+ <td>3</td>
+ <td>Kada Prasad</td>
+ <td>100</td>
+ </tr>
+</table>
+<h3>Understand more about Indian Cuisines through the link provided:</h3>
+<a href="https://en.wikipedia.org/wiki/Indian_cuisine">Indian Cuisines</a>
+</body>
+</html>
+
+
+3)FRAME 2:
+<!DOCTYPE html>
+<html>
+<head>
+<title>CUISINE CULTURE</title>
+</head>
+<body style = "background-color: aquamarine">
+<h1 align="center">Some Best of our multicuisines</h1>
+<p>While this mouth-watering modak delicacy is an inseparable part of Ganesh Chaturthi celebrations,
+you can try and make it more often as it is a tasty treat for the whole family, especially the young
+ones.Some of the sources by our chefs</p>
+<div align ="center">
+<video width="600" height="200" controls>
+ <source src="C:\Users\ACPCE\Downloads\EAA33244-683F-4329-8B7E-B6E007A33E06.mp4"
+type="video/mp4">
+</video>
+<P>Some of our chefs inspired sources</P>
+<audio controls autoplay>
+ <source src="C:\Users\ACPCE\Downloads\food-background-music-340930.mp3" type="audio/mpeg">
+Your browser does not support the audio element.
+</audio>
+<p>We are available on zomato!!</p>
+<iframe src="https://www.zomato.com/" height="200" width="800" title="Iframe Example"></iframe>
+ </body>
+</html>
