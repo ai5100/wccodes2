@@ -1,0 +1,33 @@
+Switch>en
+Switch#enable
+Switch#configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+Switch(config)#vlan 2
+Switch(config-vlan)#name office
+Switch(config-vlan)#exit
+
+Switch(config)#vlan 3
+Switch(config-vlan)#name home
+Switch(config-vlan)#exit
+
+Switch(config)#interface fastEthernet 0/1
+Switch(config-if)#switch mode access
+Switch(config-if)#switchport access vlan 2
+Switch(config-if)#exit
+
+Switch(config)#interface fastEthernet 0/2
+Switch(config-if)#switch mode access
+Switch(config-if)#switchport access vlan 2
+Switch(config-if)#exit
+
+Switch(config)#interface fastEthernet 0/3
+Switch(config-if)#switch mode access
+Switch(config-if)#switchport access vlan 3
+Switch(config-if)#exit
+
+Switch(config)#interface fastEthernet 0/4
+Switch(config-if)#switch mode access
+Switch(config-if)#switchport access vlan 3
+Switch(config-if)#exit
+
+Switch(config)#

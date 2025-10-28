@@ -1,0 +1,16 @@
+Open VirtualBox → File → Import Appliance
+
+Select the .ova file you downloaded.
+
+Click Next → Import.
+
+Start the VM.
+
+Default login credentials:
+
+Username: mininet
+Password: mininet
+
+Run:
+
+sudo mn --test pingall

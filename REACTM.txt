@@ -1,3 +1,11 @@
+node -v
+npm -v
+npx create-react-app my-app
+cd my-app
+npm start
+npm run build
+
+
 1)App.js:
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';

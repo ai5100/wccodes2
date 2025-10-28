@@ -1,3 +1,10 @@
+mkdir st-app-info
+cd st-app-info
+npm init -y
+npm install express body-parser
+
+node index.js
+
 const express = require('express');
 const bodyParser = require('body-parser');
 const app = express();
